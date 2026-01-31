@@ -1,6 +1,5 @@
 const { test, expect } = require('@playwright/test');
 
-import { test, expect } from '@playwright/test';
 
 test('Neg_Fun_0002 - Email should not transliterate address', async ({ page }) => {
   await page.goto('https://tamil.changathi.com/');
