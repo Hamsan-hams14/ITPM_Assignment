@@ -1,0 +1,19 @@
+const { test, expect } = require('@playwright/test');
+
+test('Neg_Fun_0001 - Unit of measurement formatting issue 1', async ({ page }) => {
+  await page.goto('https://tamil.changathi.com/');
+
+  const inputBox = page.locator('textarea').first();
+  
+  await inputBox.type('Ippo current illathathunaala naanga room-la irukka mudiyama terrace-ku porom.');
+  await page.keyboard.press('Space');
+  await page.waitForTimeout(1000);
+
+  const value = await inputBox.inputValue();
+
+  expect(value).not.toContain('current room terrace');
+
+  expect(value).toContain('கரண்ட்');
+  expect(value).toContain('ரூம்'); 
+  expect(value).toContain('டெர்ரஸ்'); 
+});
